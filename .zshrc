@@ -141,6 +141,7 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
 fi
 
 alias claude="claude --permission-mode bypassPermissions"
+alias c="claude"
 alias k="kubectl"
 alias ll="ls -l"
 alias lg="lazygit"
@@ -184,3 +185,5 @@ export PATH=$PATH:/Users/david/.spicetify
 # >>> railway initialize >>>
 [[ -f "$HOME/.railway/env" ]] && source "$HOME/.railway/env"
 # <<< railway initialize <<<
+
+export PATH="/Users/david/.stripe/bin:$PATH"
