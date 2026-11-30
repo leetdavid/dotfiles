@@ -5,5 +5,8 @@ backup/
 .op
 .zshrc.local
 .gitconfig.local
+.ssh/id_rsa*
+.ssh/allowed_signers
+.ssh/known_hosts
 .config/opencode/server-password
 __pycache__/
