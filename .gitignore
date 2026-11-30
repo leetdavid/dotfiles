@@ -10,3 +10,9 @@ backup/
 .ssh/known_hosts
 .config/opencode/server-password
 __pycache__/
+.ssh/authorized_keys
+.config/opencode/service.json
+.config/herdr
+.local/bin/hc
+.local/bin/herdr
+.local/bin/herdr-core
