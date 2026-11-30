@@ -4,5 +4,6 @@ backup/
 .claude/
 .op
 .zshrc.local
+.gitconfig.local
 .config/opencode/server-password
 __pycache__/
