@@ -3,5 +3,6 @@ backup/
 .DS_Store
 .claude/
 .op
+.zshrc.local
 .config/opencode/server-password
 __pycache__/

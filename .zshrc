@@ -50,48 +50,27 @@ if [ "$MSYSTEM" = "MINGW64" ]; then
   export PATH=$PATH:/c/ProgramData/chocolatey/bin
 fi
 
-# If on Linux, use linuxbrew with sudo
-if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-  function brew() { (cd /home/linuxbrew && sudo -Hu linuxbrew /home/linuxbrew/.linuxbrew/bin/brew "$@") }
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
-
 # ==============================================================================
 # Plugins
 # ==============================================================================
 
-if [[ -f "/opt/homebrew/bin/brew" ]]; then
-  # If you're using macOS, you'll want this enabled
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
+# Homebrew is set up in .zshenv, before anything below needs it.
 
 # if the .op file is present, source it
 if [[ -f "$HOME/.op" ]]; then
   source "$HOME/.op"
 fi
 
-eval "$(starship init zsh)"
+# Optional tools: skip cleanly when a machine doesn't have them installed.
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
-eval "$(fnm env --use-on-cd --shell zsh)"
+(( $+commands[fnm] )) && eval "$(fnm env --use-on-cd --shell zsh)"
 
 # ==============================================================================
 # Paths
 # ==============================================================================
 
-export PATH="$HOME/.local/bin:$PATH"
-
 export XDG_CONFIG_PATH="$HOME/.config/"
-
-# pnpm
-export PNPM_HOME="/Users/david/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
-# opencode
-export PATH="$HOME/.opencode/bin:$PATH"
 
 # ==============================================================================
 # Shortcuts
@@ -100,18 +79,18 @@ export PATH="$HOME/.opencode/bin:$PATH"
 # if terminal is interactive
 if [[ $- == *i* ]]; then
   # Better cd (zoxide)
-  eval "$(zoxide init --cmd cd zsh)"
+  (( $+commands[zoxide] )) && eval "$(zoxide init --cmd cd zsh)"
 
   # Better ls (eza)
-  alias ls="eza --icons=always"
+  (( $+commands[eza] )) && alias ls="eza --icons=always"
 
-  eval "$(fzf --zsh)"
+  (( $+commands[fzf] )) && eval "$(fzf --zsh)"
 fi
 
 # if it's macos
 if [[ "$(uname -s)" == "Darwin" ]]; then
 
-  export PATH="/opt/homebrew/share/google-cloud-sdk/bin:$PATH"
+  [[ -n "$HOMEBREW_PREFIX" ]] && path_add "$HOMEBREW_PREFIX/share/google-cloud-sdk/bin"
 
   # Low Power Mode Script
   lowpower() {
@@ -171,19 +150,19 @@ reload() {
 # Run at end
 # zinit cdreplay -q
 
-# opencode
-export PATH=/Users/david/.opencode/bin:$PATH
-
 # bun completions
-[ -s "/Users/david/.bun/_bun" ] && source "/Users/david/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+path_add "$BUN_INSTALL/bin"
 
-export PATH=$PATH:/Users/david/.spicetify
+path_add "$HOME/.spicetify"
 # >>> railway initialize >>>
 [[ -f "$HOME/.railway/env" ]] && source "$HOME/.railway/env"
 # <<< railway initialize <<<
 
-export PATH="/Users/david/.stripe/bin:$PATH"
+path_add "$HOME/.stripe/bin"
+
+# Machine-local overrides (not tracked in git).
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
