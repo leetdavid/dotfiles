@@ -3,6 +3,7 @@ backup/
 .DS_Store
 .claude/
 .op
+/.secrets
 .zshrc.local
 .gitconfig.local
 .ssh/id_rsa*

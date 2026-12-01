@@ -167,5 +167,7 @@ path_add "$HOME/.stripe/bin"
 # Machine-local overrides (not tracked in git).
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
 
-
-source "$HOME/.secrets"
+# Optional machine-local secrets.
+if [[ -f "$HOME/.secrets" && -r "$HOME/.secrets" ]]; then
+  source "$HOME/.secrets"
+fi
