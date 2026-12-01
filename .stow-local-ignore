@@ -5,6 +5,7 @@ fonts/*
 .git/*
 README.md
 .gitignore
+^/\.stowrc$
 docs/
 docs/*
 .claude/

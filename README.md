@@ -45,6 +45,10 @@ cd ~/dotfiles
 stow .
 ```
 
+Run Stow from the checkout so it reads `.stowrc`. With directory folding
+disabled, Stow links scripts individually and installers can write to a real
+`~/.local/bin` outside the checkout.
+
 ## Updating
 
 To update dotfiles after making changes:
@@ -53,6 +57,21 @@ To update dotfiles after making changes:
 cd ~/dotfiles
 stow -R .
 ```
+
+### Repairing an existing `~/.local/bin` symlink
+
+If `~/.local/bin` already resolves into the checkout, check for machine-installed
+tools before restowing:
+
+```bash
+git status --short --ignored --untracked-files=all -- .local/bin
+```
+
+Move any machine-installed files marked `??` or `!!` to a temporary directory
+outside the checkout. Leave Git-tracked scripts in place. Preview with
+`stow -nRv .`: the first restow can also unfold other Stow-managed directory
+symlinks. After `stow -R .` creates a real `~/.local/bin`, move the saved tools
+there.
 
 ## Managing Files
 
