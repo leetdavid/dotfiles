@@ -20,3 +20,4 @@ __pycache__/
 .local/bin/hc
 .local/bin/herdr
 .local/bin/herdr-core
+.cli-proxy-api-key
