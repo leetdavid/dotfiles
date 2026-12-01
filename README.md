@@ -46,8 +46,8 @@ stow .
 ```
 
 Run Stow from the checkout so it reads `.stowrc`. With directory folding
-disabled, Stow links scripts individually and installers can write to a real
-`~/.local/bin` outside the checkout.
+disabled, Stow links files individually. Machine-local files in directories
+such as `~/.local/bin`, `~/.codex`, and `~/.ssh` can live outside the checkout.
 
 ## Updating
 
@@ -58,30 +58,32 @@ cd ~/dotfiles
 stow -R .
 ```
 
-### Repairing an existing `~/.local/bin` symlink
+### Repairing existing directory symlinks
 
-If `~/.local/bin` already resolves into the checkout, check for machine-installed
-tools before restowing:
+If `~/.local/bin`, `~/.codex`, or `~/.ssh` already resolves into the checkout,
+check for machine-local files before restowing:
 
 ```bash
-git status --short --ignored --untracked-files=all -- .local/bin
+git status --short --ignored --untracked-files=all -- .local/bin .codex .ssh
 ```
 
-Move any machine-installed files marked `??` or `!!` to a temporary directory
-outside the checkout. Leave Git-tracked scripts in place. Preview with
-`stow -nRv .`: the first restow can also unfold other Stow-managed directory
-symlinks. After `stow -R .` creates a real `~/.local/bin`, move the saved tools
-there.
+Move the machine-local files marked `??` or `!!` to a private temporary directory
+outside the checkout and leave tracked files in place. Stow can link ignored
+files too, so use `stow -nRv .` to check for local files in other directories
+that will be unfolded. After `stow -R .`, move the saved files into the
+corresponding real directories in your home. For SSH, run `chmod 700 ~/.ssh`
+before restoring the keys with their original permissions.
 
 ## Managing Files
 
 ### Adding New Files
 
-To add a new configuration file to be managed by stow:
+Git ignores new files by default. Existing tracked files stay tracked. To add a
+new shared file:
 
-1. Create the file in the repository in the same relative location as it would be in your home directory (e.g., `nvim/.config/nvim/init.lua` for `~/.config/nvim/init.lua`)
-2. Ensure the parent directory structure mirrors your home directory
-3. Run `stow -R .` to recreate all symlinks
+1. Create the file at its home-relative path in the checkout.
+2. Opt in for that file with `git add -f -- path/to/file`.
+3. Run `stow -R .` to link it into your home directory.
 
 ### Unstowing Files
 

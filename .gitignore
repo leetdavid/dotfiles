@@ -1,3 +1,6 @@
+# New files are ignored until explicitly added with git add -f -- <path>.
+*
+
 backup/
 .env
 .DS_Store
