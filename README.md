@@ -49,6 +49,18 @@ Run Stow from the checkout so it reads `.stowrc`. With directory folding
 disabled, Stow links files individually. Machine-local files in directories
 such as `~/.local/bin`, `~/.codex`, and `~/.ssh` can live outside the checkout.
 
+### Machine-local agent instructions
+
+Put agent instructions that apply to one machine, such as where to create git
+worktrees, in `~/.agents/AGENTS.local.md`. Git ignores the file. opencode loads
+it through `instructions` in `opencode.json`. Claude Code and Codex read one
+global file each, so link those to it:
+
+```bash
+ln -s ../.agents/AGENTS.local.md ~/.claude/CLAUDE.md
+ln -s ../.agents/AGENTS.local.md ~/.codex/AGENTS.md
+```
+
 ## Updating
 
 To update dotfiles after making changes:

@@ -21,3 +21,4 @@ __pycache__/
 .local/bin/herdr
 .local/bin/herdr-core
 .cli-proxy-api-key
+.agents/AGENTS.local.md
